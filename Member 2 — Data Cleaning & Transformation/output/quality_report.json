@@ -1,0 +1,61 @@
+{
+  "raw_dir": "C:\\Users\\AHMED\\Weather-Data-Pipeline-with-Python-and-PostgreSQL\\Member 1 — Data Extraction\\raw_data",
+  "files": {
+    "found": 6,
+    "loaded": 6,
+    "failed": []
+  },
+  "warnings": [],
+  "non_numeric_coerced_to_null": {},
+  "rows_quarantined_null_time": 0,
+  "dedup": {
+    "rows_before": 4320,
+    "rows_after": 3600,
+    "duplicated_keys": 720,
+    "identical_duplicate_keys": 720,
+    "conflicting_keys": 0,
+    "null_vs_value_keys": 0
+  },
+  "cleaning": {
+    "max_gap_hours": 3,
+    "per_column": {
+      "temperature_2m": {
+        "missing_original": 0,
+        "invalid_set_to_null": 0,
+        "imputed": 0,
+        "still_null": 0
+      },
+      "relative_humidity_2m": {
+        "missing_original": 0,
+        "invalid_set_to_null": 0,
+        "imputed": 0,
+        "still_null": 0
+      },
+      "precipitation": {
+        "missing_original": 0,
+        "invalid_set_to_null": 0,
+        "imputed": 0,
+        "still_null": 0
+      },
+      "wind_speed_10m": {
+        "missing_original": 0,
+        "invalid_set_to_null": 0,
+        "imputed": 0,
+        "still_null": 0
+      },
+      "weather_code": {
+        "missing_original": 0,
+        "invalid_set_to_null": 0,
+        "imputed": 0,
+        "still_null": 0
+      }
+    }
+  },
+  "rows_per_city": {
+    "alexandria": 720,
+    "aswan": 720,
+    "cairo": 720,
+    "mansoura": 720,
+    "port_said": 720
+  }
+}
