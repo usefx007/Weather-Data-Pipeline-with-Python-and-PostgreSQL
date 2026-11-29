@@ -1,0 +1,7 @@
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+SQLAlchemy>=2.0
+pyodbc>=5.0
+python-dotenv>=1.0
+jupyter>=1.0
