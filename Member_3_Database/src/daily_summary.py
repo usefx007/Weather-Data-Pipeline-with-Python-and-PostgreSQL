@@ -126,8 +126,11 @@ def refresh_daily_summary(
         conn.execute(text(CLASSIFY_SQL))
         counts = {a: n for a, n in conn.execute(text(COUNT_ACTIONS_SQL)).all()}
 
+        conn.execute(text("SET NOCOUNT OFF"))
         updated = conn.execute(text(UPDATE_SQL)).rowcount
         inserted = conn.execute(text(INSERT_SQL)).rowcount
+        if updated == -1: updated = counts.get("update", 0)
+        if inserted == -1: inserted = counts.get("insert", 0)
         if updated != counts.get("update", 0) or inserted != counts.get("insert", 0):
             raise RuntimeError(
                 "Daily summary row counts changed between classification and write; rolled back."

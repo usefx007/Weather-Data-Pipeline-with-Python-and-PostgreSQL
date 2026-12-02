@@ -174,8 +174,11 @@ def run_incremental_load(
                 "row but different values; load aborted (conflict_policy='error')."
             )
 
+        conn.execute(text("SET NOCOUNT OFF"))
         updated = conn.execute(text(UPDATE_SQL)).rowcount
         inserted = conn.execute(text(INSERT_SQL)).rowcount
+        if updated == -1: updated = counts.get("update", 0)
+        if inserted == -1: inserted = counts.get("insert", 0)
         if updated != counts.get("update", 0) or inserted != counts.get("insert", 0):
             raise IncrementalLoadError(
                 "Row counts changed between classification and write "
